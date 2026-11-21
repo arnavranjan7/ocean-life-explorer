@@ -384,6 +384,29 @@ main { background: rgba(2, 39, 62, .34); }
 .topbar { background: rgba(3, 28, 48, .88) !important; border-color: rgba(108,226,220,.25) !important; }
 footer { background: rgba(2, 29, 48, .86) !important; }
 
+
+  /* Automatic visitor feedback dialog for QR visitors */
+  .feedback-overlay { position:fixed; inset:0; z-index:9999; display:none; place-items:center; padding:16px; background:rgba(0,12,25,.78); backdrop-filter:blur(8px); }
+  .feedback-overlay.is-open { display:grid; }
+  .feedback-dialog { width:min(560px,100%); max-height:min(90vh,760px); overflow:auto; position:relative; padding:clamp(22px,5vw,34px); border:1px solid rgba(105,226,230,.42); border-radius:24px; background:linear-gradient(145deg,#073653,#041d35 75%); color:#effcff; box-shadow:0 25px 90px rgba(0,0,0,.5); }
+  .feedback-dialog h2 { font-size:clamp(1.6rem,5vw,2.15rem); margin:8px 0 8px; color:#fff; }
+  .feedback-dialog p { color:#b8d7e2; line-height:1.55; }
+  .feedback-close { position:absolute; top:12px; right:14px; border:0; background:rgba(255,255,255,.1); color:white; border-radius:50%; width:36px; height:36px; font-size:1.25rem; cursor:pointer; }
+  .feedback-dialog label.field-label { display:block; margin:16px 0 7px; color:#e8fbff; font-weight:750; }
+  .feedback-dialog input[type=text] { width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:1px solid rgba(135,210,225,.35); background:#092c45; color:white; }
+  .feedback-choice-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .feedback-choice { display:flex; align-items:center; gap:8px; padding:10px 15px; border:1px solid rgba(135,210,225,.35); border-radius:12px; background:rgba(255,255,255,.06); cursor:pointer; }
+  .feedback-stars { display:flex; justify-content:center; gap:7px; margin:14px 0 4px; }
+  .feedback-star { border:0; background:transparent; color:#718b99; font-size:clamp(2.5rem,10vw,3.4rem); line-height:1; padding:2px; cursor:pointer; }
+  .feedback-star.active { color:#ffc43d; }
+  .feedback-rating-caption { text-align:center; min-height:24px; font-size:.9rem; }
+  .feedback-reasons { display:none; margin-top:18px; padding:16px; border-radius:15px; background:rgba(255,255,255,.07); border:1px solid rgba(135,210,225,.25); }
+  .feedback-reasons.is-visible { display:block; }
+  .feedback-reason { display:flex; gap:9px; align-items:flex-start; margin:10px 0; color:#e7f8fc; }
+  .feedback-submit { width:100%; margin-top:18px; }
+  .feedback-status { min-height:22px; margin:10px 0 0; font-size:.85rem; }
+  @media(max-width:480px) { .feedback-dialog {padding:22px 18px;} }
+
 </style>
 </head>
 <body>
@@ -392,7 +415,7 @@ footer { background: rgba(2, 29, 48, .86) !important; }
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="Abyss Atlas home"><span class="brand-mark">≋</span><span>ABYSS ATLAS</span></a>
       <nav class="navlinks" aria-label="Main navigation">
-        <a href="#life">Ocean life</a><a href="#habitats">Habitats</a><a href="#depths">Ocean depths</a><a href="#secrets">Fun facts</a><a href="#team">Our team</a><a href="#behind-scenes">Behind the scenes</a><a href="#rating">Rate us</a><a href="#safety">Stay safe</a>
+        <a href="#life">Ocean life</a><a href="#habitats">Habitats</a><a href="#depths">Ocean depths</a><a href="#secrets">Fun facts</a><a href="#team">Our team</a><a href="#behind-scenes">Behind the scenes</a><a href="#safety">Stay safe</a>
       </nav>
     </div>
   </header>
@@ -576,17 +599,6 @@ footer { background: rgba(2, 29, 48, .86) !important; }
         </div>
       </div>
     </section>
-
-    <section id="rating" class="soft-section">
-      <div class="wrap">
-        <div class="section-head"><div><div class="section-kicker">Your feedback matters</div><h2>Rate our project.</h2></div><p>Enjoyed exploring the ocean? Leave a quick star rating. A name is optional, and no written review is needed.</p></div>
-        <div class="rating-layout">
-          <div class="rating-card"><h3>How many stars would you give us?</h3><div class="stars" role="group" aria-label="Choose a rating out of five" id="starPicker"><button class="star-button" type="button" data-rating="1" aria-label="1 star">★</button><button class="star-button" type="button" data-rating="2" aria-label="2 stars">★</button><button class="star-button" type="button" data-rating="3" aria-label="3 stars">★</button><button class="star-button" type="button" data-rating="4" aria-label="4 stars">★</button><button class="star-button" type="button" data-rating="5" aria-label="5 stars">★</button></div><label for="ratingName">Your name (optional)</label><input id="ratingName" type="text" maxlength="60" placeholder="Enter your name, or leave blank"><button class="btn" id="submitRating" type="button" disabled>Submit rating</button><p class="rating-status" id="ratingStatus" aria-live="polite">Choose a star rating to begin.</p></div>
-          <div class="rating-card"><div class="section-kicker">Visitor appreciation</div><h3 style="font-size:2rem;margin-top:12px">Every star encourages us.</h3><p style="color:var(--muted);line-height:1.7">Your rating helps us understand how visitors enjoyed our project.</p><div style="font-size:2.6rem;color:#f5b82e;letter-spacing:.08em">★★★★★</div><p class="rating-note"><strong>Important:</strong> this version previews the rating form in the visitor's browser only. To collect and show a shared rating total from visitors across the city/state, we must connect a database or form service before the exhibition.</p></div>
-        </div>
-      </div>
-    </section>
-
 
     <section id="protect">
       <div class="wrap pledge-wrap"><div class="pledge-intro"><div class="section-kicker">Small actions add up</div><h2>Be a friend to the blue planet.</h2><p>Ocean protection is not only for scientists. Everyday choices can reduce pollution, protect habitats and support healthy seas.</p><div class="eyebrow">💙 Choose your ocean promise</div></div><div class="pledge-card"><h3>My ocean-friendly checklist</h3><div class="pledge-list"><label class="pledge-option"><input type="checkbox" value="plastic"><span>I'll carry reusable items and avoid unnecessary single-use plastic.</span></label><label class="pledge-option"><input type="checkbox" value="beach"><span>I'll leave beaches and natural places cleaner than I found them.</span></label><label class="pledge-option"><input type="checkbox" value="wildlife"><span>I'll observe marine animals without touching or disturbing them.</span></label><label class="pledge-option"><input type="checkbox" value="share"><span>I'll share one ocean fact with someone else.</span></label><label class="pledge-option"><input type="checkbox" value="learn"><span>I'll keep learning about the ocean and the choices that protect it.</span></label></div><div class="pledge-footer"><span class="pledge-status" id="pledgeStatus">0 of 5 promises checked</span><button class="btn small" id="pledgeButton">Make my pledge 💙</button></div></div></div>
@@ -818,18 +830,6 @@ footer { background: rgba(2, 29, 48, .86) !important; }
     reader.readAsDataURL(file);
   }));
 
-  // Rating interface preview. Shared collection requires connecting a database/form service.
-  let chosenRating = 0;
-  const starButtons = $$('.star-button');
-  function updateStars() { starButtons.forEach(button => { const active = Number(button.dataset.rating) <= chosenRating; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(Number(button.dataset.rating) === chosenRating)); }); $('#submitRating').disabled = !chosenRating; }
-  starButtons.forEach(button => button.addEventListener('click', () => { chosenRating = Number(button.dataset.rating); updateStars(); $('#ratingStatus').textContent = chosenRating + ' out of 5 stars selected.'; }));
-  $('#submitRating').addEventListener('click', () => {
-    if (!chosenRating) return;
-    const name = $('#ratingName').value.trim();
-    $('#ratingStatus').textContent = 'Thank you' + (name ? ', ' + name : '') + '! Your ' + chosenRating + '-star rating has been previewed. To save it for the whole exhibition, the site needs a shared rating service.';
-    $('#submitRating').textContent = 'Rating selected ✓';
-  });
-
   // Pledge checklist is intentionally local to the visitor's current session.
   const pledgeChecks = $$('.pledge-option input');
   function updatePledge() { const count = pledgeChecks.filter(input => input.checked).length; $('#pledgeStatus').textContent = count + ' of ' + pledgeChecks.length + ' promises checked'; }
@@ -917,5 +917,92 @@ footer { background: rgba(2, 29, 48, .86) !important; }
   toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 })();
 </script>
+
+<div class="feedback-overlay" id="visitorFeedbackOverlay" aria-hidden="true">
+  <section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <button class="feedback-close" type="button" id="feedbackClose" aria-label="Close feedback">×</button>
+    <div class="section-kicker">🌊 OCEAN LIFE EXPLORER</div>
+    <h2 id="feedbackTitle">How was your ocean experience?</h2>
+    <p>Your feedback helps our student team improve. This quick form takes less than a minute.</p>
+    <form id="visitorFeedbackForm">
+      <label class="field-label" for="visitorName">Your name <span style="font-weight:400;color:#9fc2d0">(optional)</span></label>
+      <input id="visitorName" name="name" type="text" maxlength="60" placeholder="Enter your name">
+      <span class="field-label" style="display:block;margin-top:16px">Are you a Mountazian?</span>
+      <div class="feedback-choice-row">
+        <label class="feedback-choice"><input type="radio" name="montagian" value="Yes" required> Yes</label>
+        <label class="feedback-choice"><input type="radio" name="montagian" value="No" required> No</label>
+      </div>
+      <span class="field-label" style="display:block;margin-top:18px;text-align:center">Rate us out of five stars</span>
+      <div class="feedback-stars" id="feedbackStarPicker" role="group" aria-label="Choose up to five stars">
+        <button class="feedback-star" type="button" data-stars="1" aria-label="1 star">★</button><button class="feedback-star" type="button" data-stars="2" aria-label="2 stars">★</button><button class="feedback-star" type="button" data-stars="3" aria-label="3 stars">★</button><button class="feedback-star" type="button" data-stars="4" aria-label="4 stars">★</button><button class="feedback-star" type="button" data-stars="5" aria-label="5 stars">★</button>
+      </div>
+      <p class="feedback-rating-caption" id="feedbackRatingCaption">Tap a star to rate us.</p>
+      <div class="feedback-reasons" id="feedbackReasons">
+        <strong>Thanks for being honest. What could we improve?</strong>
+        <p style="margin:6px 0 10px;font-size:.88rem">You can select more than one.</p>
+        <label class="feedback-reason"><input type="checkbox" name="improvements" value="Presentation"> Presentation and overall display</label>
+        <label class="feedback-reason"><input type="checkbox" name="improvements" value="Explanation"> Student explanations</label>
+        <label class="feedback-reason"><input type="checkbox" name="improvements" value="Models and making"> Models and quality of making</label>
+        <label class="feedback-reason"><input type="checkbox" name="improvements" value="Information"> Information and learning content</label>
+        <label class="feedback-reason"><input type="checkbox" name="improvements" value="Arrangement and visitor experience"> Arrangement and visitor experience</label>
+      </div>
+      <button class="btn feedback-submit" id="feedbackSubmit" type="submit">Submit my rating</button>
+      <p class="feedback-status" id="feedbackStatus" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
+
+
+<script>
+(() => {
+  // Paste the deployed Google Apps Script Web App URL here after setup.
+  const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxFQBPQGTnarJ0dy4_vp7R4xZXQWBb-4NNrYakZUKCPvP75RuqhqXU0jZJIqjGLCOX0tA/exec';
+  const overlay = document.getElementById('visitorFeedbackOverlay');
+  if (!overlay) return;
+  const form = document.getElementById('visitorFeedbackForm');
+  const stars = [...document.querySelectorAll('.feedback-star')];
+  const caption = document.getElementById('feedbackRatingCaption');
+  const reasons = document.getElementById('feedbackReasons');
+  const status = document.getElementById('feedbackStatus');
+  const submit = document.getElementById('feedbackSubmit');
+  let rating = 0;
+  const captions = ['','We are sorry it missed the mark.','Thanks — tell us what could be better.','Thank you. What could we improve?','Glad you enjoyed it!','Wonderful! Thank you for supporting us!'];
+  function paintStars() {
+    stars.forEach(b => { const active = Number(b.dataset.stars) <= rating; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(Number(b.dataset.stars) === rating)); });
+    caption.textContent = captions[rating] || 'Tap a star to rate us.';
+    reasons.classList.toggle('is-visible', rating > 0 && rating <= 3);
+  }
+  stars.forEach(b => b.addEventListener('click', () => { rating = Number(b.dataset.stars); paintStars(); }));
+  function closeDialog() { overlay.classList.remove('is-open'); overlay.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  document.getElementById('feedbackClose').addEventListener('click', closeDialog);
+  // Open automatically on every fresh visit from the QR code; visitors do not need to find a rating section.
+  window.addEventListener('DOMContentLoaded', () => { overlay.classList.add('is-open'); overlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; });
+  if (document.readyState !== 'loading') { overlay.classList.add('is-open'); overlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const montagian = form.querySelector('input[name="montagian"]:checked');
+    if (!montagian) { status.textContent = 'Please choose Yes or No for the Mountazian question.'; return; }
+    if (!rating) { status.textContent = 'Please select a star rating first.'; return; }
+    const selected = [...form.querySelectorAll('input[name="improvements"]:checked')].map(x => x.value);
+    if (rating <= 3 && !selected.length) { status.textContent = 'Please select at least one area we could improve.'; return; }
+    const payload = { name: document.getElementById('visitorName').value.trim(), montagian: montagian.value, rating, improvements: selected, submittedAt: new Date().toISOString(), source: 'Ocean Life Explorer QR' };
+    if (!FEEDBACK_ENDPOINT.startsWith('https://script.google.com/macros/s/')) {
+      status.textContent = 'The form design is ready, but saving is not connected yet. Add your deployed Google Apps Script URL to activate collection.';
+      return;
+    }
+    submit.disabled = true; submit.textContent = 'Submitting…';
+    try {
+      await fetch(FEEDBACK_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
+      status.textContent = 'Thank you! Your feedback has been submitted.';
+      submit.textContent = 'Submitted ✓';
+      setTimeout(closeDialog, 1800);
+    } catch (err) {
+      status.textContent = 'We could not submit right now. Please try again.';
+      submit.disabled = false; submit.textContent = 'Submit my rating';
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
