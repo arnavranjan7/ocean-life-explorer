@@ -415,7 +415,7 @@ footer { background: rgba(2, 29, 48, .86) !important; }
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="Abyss Atlas home"><span class="brand-mark">≋</span><span>ABYSS ATLAS</span></a>
       <nav class="navlinks" aria-label="Main navigation">
-        <a href="#life">Ocean life</a><a href="#habitats">Habitats</a><a href="#depths">Ocean depths</a><a href="#secrets">Fun facts</a><a href="#team">Our team</a><a href="#behind-scenes">Behind the scenes</a><a href="#safety">Stay safe</a>
+        <a href="#life">Ocean life</a><a href="#habitats">Habitats</a><a href="#depths">Ocean depths</a><a href="#secrets">Fun facts</a><a href="#safety">Stay safe</a>
       </nav>
     </div>
   </header>
@@ -568,28 +568,6 @@ footer { background: rgba(2, 29, 48, .86) !important; }
       </div>
     </section>
 
-    <section id="team" class="soft-section">
-      <div class="wrap">
-        <div class="section-head"><div><div class="section-kicker">The people behind the project</div><h2>Meet our team.</h2></div><p>Every idea, model, fact and detail came from teamwork. Add your real names, roles and photographs to introduce your exhibition crew.</p></div>
-        <div class="team-grid">
-          <article class="team-card"><div class="team-photo" id="teamPhoto1">🧑‍🔬</div><div class="team-info"><h3 contenteditable="true">Team member 1</h3><p contenteditable="true">Contribution: research and collecting reliable ocean facts.</p><label class="photo-edit">Choose photo <input type="file" accept="image/*" data-photo-target="teamPhoto1"></label></div></article>
-          <article class="team-card"><div class="team-photo" id="teamPhoto2">🎨</div><div class="team-info"><h3 contenteditable="true">Team member 2</h3><p contenteditable="true">Contribution: creative design, models and visual presentation.</p><label class="photo-edit">Choose photo <input type="file" accept="image/*" data-photo-target="teamPhoto2"></label></div></article>
-          <article class="team-card"><div class="team-photo" id="teamPhoto3">💻</div><div class="team-info"><h3 contenteditable="true">Team member 3</h3><p contenteditable="true">Contribution: website, quiz and interactive features.</p><label class="photo-edit">Choose photo <input type="file" accept="image/*" data-photo-target="teamPhoto3"></label></div></article>
-        </div>
-        <p class="team-note">Tap a name or contribution to edit it, and choose a photo to preview it. These edits and photo previews are temporary in your browser; to show them to every visitor, replace the sample text and add the image files to your GitHub repository. Duplicate a team card in the HTML for more members.</p>
-      </div>
-    </section>
-    <section id="behind-scenes">
-      <div class="wrap">
-        <div class="section-head"><div><div class="section-kicker">The making of the exhibition</div><h2>Behind the scenes.</h2></div><p>From first sketches to final testing, show visitors the effort, creativity and teamwork behind the ocean project.</p></div>
-        <div class="behind-grid">
-          <article class="behind-card"><div class="behind-photo" id="behindPhoto1">✂️📐</div><div class="behind-info"><h3 contenteditable="true">Planning & making</h3><p contenteditable="true">Sketches, materials and the first stages of building our project.</p><label class="photo-edit">Choose backstage photo <input type="file" accept="image/*" data-photo-target="behindPhoto1"></label></div></article>
-          <article class="behind-card"><div class="behind-photo" id="behindPhoto2">🛠️🌊</div><div class="behind-info"><h3 contenteditable="true">Building together</h3><p contenteditable="true">The team working together, solving problems and creating the display.</p><label class="photo-edit">Choose backstage photo <input type="file" accept="image/*" data-photo-target="behindPhoto2"></label></div></article>
-          <article class="behind-card"><div class="behind-photo" id="behindPhoto3">📸✨</div><div class="behind-info"><h3 contenteditable="true">Final touches</h3><p contenteditable="true">Checking details, testing the website and getting ready for visitors.</p><label class="photo-edit">Choose backstage photo <input type="file" accept="image/*" data-photo-target="behindPhoto3"></label></div></article>
-        </div>
-        <p class="team-note">Photo previews are local until you add the chosen photos to the website files in GitHub. Use photos you have permission to share, especially if classmates appear in them.</p>
-      </div>
-    </section>
     <section id="quiz">
       <div class="wrap">
         <div class="section-head"><div><div class="section-kicker">Put your knowledge to the test</div><h2>How ocean-smart are you?</h2></div><p>Thirty-question pool, five random questions per attempt. Finish and press Play Again for a fresh round, with no overlap from your previous round whenever possible.</p></div>
@@ -820,28 +798,6 @@ footer { background: rgba(2, 29, 48, .86) !important; }
   function bindQuizNext() { $('#quizNext').addEventListener('click', advanceQuiz); }
   startQuizRound();
 
-  // Team and backstage photo previews. To publish images for all visitors, add them to GitHub and use their filenames in the HTML.
-  $$('input[data-photo-target]').forEach(input => input.addEventListener('change', () => {
-    const file = input.files && input.files[0]; if (!file) return;
-    const target = document.getElementById(input.dataset.photoTarget);
-    if (!target) return;
-    const reader = new FileReader();
-    reader.onload = () => { target.innerHTML = ''; const img = document.createElement('img'); img.src = reader.result; img.alt = 'Selected project photo preview'; target.appendChild(img); };
-    reader.readAsDataURL(file);
-  }));
-
-  // Pledge checklist is intentionally local to the visitor's current session.
-  const pledgeChecks = $$('.pledge-option input');
-  function updatePledge() { const count = pledgeChecks.filter(input => input.checked).length; $('#pledgeStatus').textContent = count + ' of ' + pledgeChecks.length + ' promises checked'; }
-  pledgeChecks.forEach(input => input.addEventListener('change', updatePledge));
-  $('#pledgeButton').addEventListener('click', () => {
-    const count = pledgeChecks.filter(input => input.checked).length;
-    const status = $('#pledgeStatus');
-    if (!count) { status.textContent = 'Choose at least one promise to get started 💙'; return; }
-    status.textContent = count === pledgeChecks.length ? 'Beautiful! All five ocean promises selected. 💙' : 'Pledge made! ' + count + ' ocean-friendly ' + (count === 1 ? 'promise' : 'promises') + ' selected. 💙';
-    $('#pledgeButton').textContent = 'Pledge saved ✓';
-  });
-
   // QR code maker: a small self-contained byte-mode QR encoder (error correction level L).
   // Supports versions 1–10, adequate for ordinary exhibition URLs. It needs no network calls.
   const QR = (() => {
@@ -927,7 +883,7 @@ footer { background: rgba(2, 29, 48, .86) !important; }
     <form id="visitorFeedbackForm">
       <label class="field-label" for="visitorName">Your name <span style="font-weight:400;color:#9fc2d0">(optional)</span></label>
       <input id="visitorName" name="name" type="text" maxlength="60" placeholder="Enter your name">
-      <span class="field-label" style="display:block;margin-top:16px">Are you a Mountazian?</span>
+      <span class="field-label" style="display:block;margin-top:16px">Are you a Montagian?</span>
       <div class="feedback-choice-row">
         <label class="feedback-choice"><input type="radio" name="montagian" value="Yes" required> Yes</label>
         <label class="feedback-choice"><input type="radio" name="montagian" value="No" required> No</label>
@@ -956,7 +912,7 @@ footer { background: rgba(2, 29, 48, .86) !important; }
 <script>
 (() => {
   // Paste the deployed Google Apps Script Web App URL here after setup.
-  const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxFQBPQGTnarJ0dy4_vp7R4xZXQWBb-4NNrYakZUKCPvP75RuqhqXU0jZJIqjGLCOX0tA/exec';
+  const FEEDBACK_ENDPOINT = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
   const overlay = document.getElementById('visitorFeedbackOverlay');
   if (!overlay) return;
   const form = document.getElementById('visitorFeedbackForm');
@@ -981,7 +937,7 @@ footer { background: rgba(2, 29, 48, .86) !important; }
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const montagian = form.querySelector('input[name="montagian"]:checked');
-    if (!montagian) { status.textContent = 'Please choose Yes or No for the Mountazian question.'; return; }
+    if (!montagian) { status.textContent = 'Please choose Yes or No for the Montagian question.'; return; }
     if (!rating) { status.textContent = 'Please select a star rating first.'; return; }
     const selected = [...form.querySelectorAll('input[name="improvements"]:checked')].map(x => x.value);
     if (rating <= 3 && !selected.length) { status.textContent = 'Please select at least one area we could improve.'; return; }
